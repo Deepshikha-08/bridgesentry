@@ -1,0 +1,76 @@
+================ BridgeLock ================
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 --version' running
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 @openzeppelin/=node_modules/@openzeppelin/ contracts/BridgeLock.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,~/Templates/Anti_Projs/bridge_sentry/contracts' running
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in BridgeLock.deposit(uint256) (contracts/BridgeLock.sol#16-22):
+	External calls:
+	- ok = token.transferFrom(msg.sender,address(this),amount) (contracts/BridgeLock.sol#19)
+	Event emitted after the call(s):
+	- Deposit(id,msg.sender,amount) (contracts/BridgeLock.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/BridgeLock.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Slither:contracts/BridgeLock.sol analyzed (2 contracts with 102 detectors), 2 result(s) found
+================ WrappedToken ================
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 --version' running
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 @openzeppelin/=node_modules/@openzeppelin/ contracts/WrappedToken.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,~/Templates/Anti_Projs/bridge_sentry/contracts' running
+INFO:Slither:contracts/WrappedToken.sol analyzed (8 contracts with 102 detectors), 0 result(s) found
+================ BridgeMint ================
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 --version' running
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 @openzeppelin/=node_modules/@openzeppelin/ contracts/BridgeMint.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,~/Templates/Anti_Projs/bridge_sentry/contracts' running
+INFO:Detectors:
+Detector: missing-zero-check
+BridgeMint.constructor(address,address).relayerAddress (contracts/BridgeMint.sol#26) lacks a zero-check on :
+		- relayer = relayerAddress (contracts/BridgeMint.sol#28)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in BridgeMint.mintWithSignature(address,uint256,bytes) (contracts/BridgeMint.sol#31-43):
+	External calls:
+	- wrapped.mint(to,amount) (contracts/BridgeMint.sol#41)
+	Event emitted after the call(s):
+	- Minted(to,amount) (contracts/BridgeMint.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Slither:contracts/BridgeMint.sol analyzed (10 contracts with 102 detectors), 2 result(s) found
+================ HardenedBridgeMint ================
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 --version' running
+'~/.cache/hardhat-nodejs/compilers-v3/linux-amd64/solc-linux-amd64-v0.8.34+commit.80d5c536 @openzeppelin/=node_modules/@openzeppelin/ contracts/HardenedBridgeMint.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,~/Templates/Anti_Projs/bridge_sentry/contracts' running
+INFO:Detectors:
+Detector: missing-zero-check
+BridgeMint.constructor(address,address).relayerAddress (contracts/BridgeMint.sol#26) lacks a zero-check on :
+		- relayer = relayerAddress (contracts/BridgeMint.sol#28)
+HardenedBridgeMint.constructor(address,uint256,address,address[],uint256,uint256,uint256,uint256,address).guardian_ (contracts/HardenedBridgeMint.sol#72) lacks a zero-check on :
+		- guardian = guardian_ (contracts/HardenedBridgeMint.sol#98)
+HardenedBridgeMint.setGuardian(address).guardian_ (contracts/HardenedBridgeMint.sol#192) lacks a zero-check on :
+		- guardian = guardian_ (contracts/HardenedBridgeMint.sol#193)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in BridgeMint.mintWithSignature(address,uint256,bytes) (contracts/BridgeMint.sol#31-43):
+	External calls:
+	- wrapped.mint(to,amount) (contracts/BridgeMint.sol#41)
+	Event emitted after the call(s):
+	- Minted(to,amount) (contracts/BridgeMint.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+HardenedBridgeMint.remainingInWindow() (contracts/HardenedBridgeMint.sol#126-129) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= windowStart + windowDuration (contracts/HardenedBridgeMint.sol#127)
+HardenedBridgeMint.mintWithSignatures(address,uint256,uint256,bytes[]) (contracts/HardenedBridgeMint.sol#134-164) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= windowStart + windowDuration (contracts/HardenedBridgeMint.sol#147)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts/HardenedBridgeMint.sol analyzed (13 contracts with 102 detectors), 6 result(s) found

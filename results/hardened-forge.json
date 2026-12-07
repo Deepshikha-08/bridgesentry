@@ -1,0 +1,56 @@
+{
+  "mode": "hardened",
+  "attack": "forge",
+  "steps": [
+    {
+      "scenario": "A. Attacker's own key",
+      "accepted": false,
+      "minted": "0",
+      "reason": "InsufficientSignatures(1, 2)"
+    },
+    {
+      "scenario": "B. 1 stolen relayer key",
+      "accepted": false,
+      "minted": "0",
+      "reason": "InsufficientSignatures(1, 2)"
+    },
+    {
+      "scenario": "C. 1 stolen key submitted twice",
+      "accepted": false,
+      "minted": "0",
+      "reason": "SignersNotSortedOrDuplicate(\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\")"
+    },
+    {
+      "scenario": "D1. Salami mint #1 (under limits)",
+      "accepted": true,
+      "minted": "100.0"
+    },
+    {
+      "scenario": "D1. Salami mint #2 (under limits)",
+      "accepted": true,
+      "minted": "100.0"
+    },
+    {
+      "scenario": "D1. Salami mint #3 (under limits)",
+      "accepted": true,
+      "minted": "40.0"
+    },
+    {
+      "scenario": "D2. Greedy 1,000,000 mint",
+      "accepted": false,
+      "minted": "0.0",
+      "reason": "CircuitBreakerTripped (quarantined, bridge paused)"
+    },
+    {
+      "scenario": "D3. Mint after breaker tripped",
+      "accepted": false,
+      "minted": "0",
+      "reason": "BridgePaused()"
+    }
+  ],
+  "attackerGained": "240.0",
+  "lockedOnA": "10.0",
+  "supplyAfter": "250.0",
+  "unbacked": "240.0",
+  "timestamp": "2026-11-10T17:34:30.613Z"
+}

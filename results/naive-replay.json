@@ -1,0 +1,25 @@
+{
+  "mode": "naive",
+  "attack": "replay",
+  "attempts": [
+    {
+      "label": "Exact replay #1",
+      "accepted": true
+    },
+    {
+      "label": "Exact replay #2",
+      "accepted": true
+    },
+    {
+      "label": "Exact replay #3",
+      "accepted": true
+    }
+  ],
+  "accepted": 3,
+  "total": 3,
+  "lockedOnA": "10.0",
+  "supplyBefore": "10.0",
+  "supplyAfter": "40.0",
+  "unbacked": "30.0",
+  "timestamp": "2026-11-10T17:34:18.468Z"
+}

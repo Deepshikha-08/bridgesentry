@@ -1,0 +1,38 @@
+{
+  "mode": "hardened",
+  "attack": "replay",
+  "attempts": [
+    {
+      "label": "Exact replay #1",
+      "accepted": false,
+      "reason": "AlreadyProcessed(0)"
+    },
+    {
+      "label": "Exact replay #2",
+      "accepted": false,
+      "reason": "AlreadyProcessed(0)"
+    },
+    {
+      "label": "Exact replay #3",
+      "accepted": false,
+      "reason": "AlreadyProcessed(0)"
+    },
+    {
+      "label": "Replay with fresh depositId (nonce bump)",
+      "accepted": false,
+      "reason": "NotRelayer(\"0x896248e0Ac03784fFB10E101EB328F3454c41dEA\")"
+    },
+    {
+      "label": "Replay redirected to attacker",
+      "accepted": false,
+      "reason": "AlreadyProcessed(0)"
+    }
+  ],
+  "accepted": 0,
+  "total": 5,
+  "lockedOnA": "10.0",
+  "supplyBefore": "10.0",
+  "supplyAfter": "10.0",
+  "unbacked": "0.0",
+  "timestamp": "2026-11-10T17:34:28.869Z"
+}

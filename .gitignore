@@ -33,3 +33,19 @@ artifacts/
 cache/
 types/
 deployments.json
+
+# Python virtualenv (Slither)
+venv/
+.venv/
+
+# Local AI-assistant config (kept locally, not published)
+.agents/
+.claude
+AGENTS.md
+CLAUDE.md
+
+# Keys / secrets — never commit
+*.pem
+*.key
+.secret*
+keystore/

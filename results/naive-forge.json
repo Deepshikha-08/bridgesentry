@@ -1,0 +1,16 @@
+{
+  "mode": "naive",
+  "attack": "forge",
+  "steps": [
+    {
+      "scenario": "1 stolen key (= all keys)",
+      "accepted": true,
+      "minted": "1000000"
+    }
+  ],
+  "attackerGained": "1000000.0",
+  "lockedOnA": "10.0",
+  "supplyAfter": "1000040.0",
+  "unbacked": "1000030.0",
+  "timestamp": "2026-11-10T17:34:19.394Z"
+}

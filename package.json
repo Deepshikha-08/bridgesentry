@@ -4,7 +4,20 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "chain:a": "hardhat node --port 8545 --chain-id 31337",
+    "chain:b": "hardhat node --port 8546 --chain-id 31338",
+    "check": "hardhat run scripts/check-chains.ts",
+    "deploy:naive": "MODE=naive hardhat run scripts/deploy.ts",
+    "deploy:hardened": "MODE=hardened hardhat run scripts/deploy.ts",
+    "relayer": "hardhat run scripts/relayer.ts",
+    "deposit": "hardhat run scripts/deposit.ts",
+    "attack:replay": "hardhat run scripts/attack-replay.ts",
+    "attack:forge": "hardhat run scripts/attack-forge.ts",
+    "admin": "hardhat run scripts/admin.ts",
+    "evaluate": "hardhat run scripts/evaluate.ts",
+    "slither": "bash scripts/run-slither.sh"
   },
   "keywords": [],
   "author": "",

@@ -8,6 +8,15 @@ interface IWrappedToken {
     function mint(address to, uint256 amount) external;
 }
 
+/// @title BridgeMint (NAIVE — the "before" baseline)
+/// @notice Chain B side of the lock-and-mint bridge. DELIBERATELY INSECURE.
+/// @dev Known weaknesses, kept on purpose so Phase 3 attacks succeed:
+///   1. Single relayer      -> one leaked key = unlimited minting (forged-message attack)
+///   2. No nonce / depositId -> the same signature can be submitted forever (replay attack)
+///   3. No domain binding   -> signature is not tied to chainId or this contract address,
+///                             so it is also valid on any other deployment using the same relayer
+///   4. No limits / pause   -> nothing bounds the damage once 1-3 are exploited
+///   Compare with HardenedBridgeMint.sol.
 contract BridgeMint {
     IWrappedToken public immutable wrapped;
     address public immutable relayer;
