@@ -143,7 +143,7 @@ contract HardenedBridgeMint is Ownable {
 
         processed[depositId] = true; // consume nonce before any external call (CEI)
 
-        // D3: rolling fixed-window rate limit
+        // D3: fixed-window rate limit (counter resets when the window expires)
         if (block.timestamp >= windowStart + windowDuration) {
             windowStart = block.timestamp;
             mintedInWindow = 0;

@@ -16,7 +16,7 @@ We construct:
 4. A **hardened smart contract bridge (`HardenedBridgeMint`)** implementing defense-in-depth:
    - $M$-of-$N$ multi-signature threshold validation with strict address-sorted deduplication.
    - Sequential deposit nonce verification and EIP-712-style full domain binding.
-   - Sliding-window rate limiting and an automated self-quarantining circuit breaker.
+   - Fixed-window (hourly) rate limiting and an automated self-quarantining circuit breaker.
 5. An **empirical evaluation** measuring attack mitigation efficacy, exact gas overheads per defense layer, and a Slither static analysis audit.
 ---
 
@@ -147,7 +147,7 @@ function mintWithSignature(address to, uint256 amount, bytes calldata signature)
 - Even if an adversary compromises $M$ relayer keys (breaking the multi-sig), losses must not be unbounded.
 - **Rules**:
   - `maxPerTx`: Caps individual mint transactions (e.g., 100 wTOK).
-  - `windowLimit`: Caps aggregate mint volume per rolling period (e.g., 250 wTOK per 3600 seconds).
+  - `windowLimit`: Caps aggregate mint volume per fixed window that resets every period (e.g., 250 wTOK per 3600 seconds).
 - **Quarantine on Violation**: Rather than reverting (which would discard state changes), an over-limit transaction:
   1. Quarantines the request into `held[depositId]`.
   2. Sets `paused = true`.
@@ -230,6 +230,8 @@ The Bridge Sentry project demonstrates that securing cross-chain bridges require
 1. **Nonces and domain separation** eliminate opportunistic replay attacks.
 2. **Multi-signature thresholds** prevent single-key compromise from yielding unilateral authority.
 3. **Rate limits and circuit breakers** provide fail-safe containment, ensuring that even under a total multi-sig threshold compromise, protocol capital loss is bounded and recoverable by governance.
+
+**Known limitation:** the rate limit uses a fixed window that resets once per period. An attacker holding $M$ keys could mint up to `windowLimit` just before a reset and again just after, i.e. up to 2× the limit in a short time. A sliding-window or token-bucket limiter would close this gap and is the main recommended next step.
 
 The complete code repository, test suite, and live demonstration scripts provide an end-to-end framework for analyzing and securing cross-chain infrastructure.
 

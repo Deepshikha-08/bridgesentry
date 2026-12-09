@@ -63,11 +63,7 @@ _Wait until you see `Started HTTP and WebSocket JSON-RPC server at http://127.0.
 ---
 
 ### Terminal 3: Relayer Daemon (Listens on Chain A, Relays to Chain B)
-```bash
-source venv/bin/activate
-npm run relayer
-```
-_This process watches for `Deposit` events on Chain A and submits valid signed mint transactions to Chain B._
+_Don't start it yet._ The relayer reads `deployments.json` once when it starts, so it must be started **after** a deploy, and restarted after every new deploy. Steps A.1 and B.1 below say when.
 
 ---
 
@@ -79,7 +75,12 @@ _This process watches for `Deposit` events on Chain A and submits valid signed m
    ```bash
    npm run deploy:naive
    ```
-   _Notice in Terminal 3 that the relayer restarts or watches the new deployment._
+   Then, in **Terminal 3**, start the relayer:
+   ```bash
+   source venv/bin/activate   # skip if you use a system-wide Node.js
+   npm run relayer
+   ```
+   _It watches for `Deposit` events on Chain A and submits signed mint transactions to Chain B._
 
 2. **Legitimate User Deposit:**
    ```bash
@@ -111,8 +112,14 @@ _This process watches for `Deposit` events on Chain A and submits valid signed m
 #### B. The "After" Hardened Bridge
 
 1. **Deploy Hardened Bridge:**
+
+   First stop the relayer in **Terminal 3** with `Ctrl+C`. It would otherwise keep relaying to the old naive bridge. Then, in Terminal 4:
    ```bash
    npm run deploy:hardened
+   ```
+   Restart the relayer in **Terminal 3** so it picks up the new deployment:
+   ```bash
+   npm run relayer
    ```
    - Deploys `HardenedBridgeMint` with:
      - 2-of-3 multi-relayer threshold.

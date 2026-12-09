@@ -91,7 +91,7 @@ Runs Slither across all contracts and writes results to `results/slither.txt`.
 - **Phase 4 — Hardening**: `HardenedBridgeMint.sol` implementing:
   - $M$-of-$N$ multi-signature validation with sorted signer deduplication.
   - Sequential `depositId` nonces + cryptographic domain separation.
-  - Sliding-window rate limiting & automated circuit breaker quarantine.
+  - Fixed-window (hourly) rate limiting & automated circuit breaker quarantine.
 - **Phase 5 — Evaluation & Documentation**: 
   - Before/after comparison table & gas overhead metrics (`docs/evaluation-results.md`).
   - Slither security audit report (`results/slither.txt`).
